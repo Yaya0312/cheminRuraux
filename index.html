@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distinguer les Voies Françaises</title>
+    <meta name="description"
+        content="Outil interactif pour différencier les chemins ruraux, chemins d'exploitation et voies communales en France.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+    <main class="app-container">
+        <header class="app-header">
+            <h1>Distinguer les Voies</h1>
+            <p class="subtitle">Chemin Rural • Chemin d'Exploitation • Voie Communale</p>
+        </header>
+
+        <section id="home-view" class="view active">
+            <div class="card glass-panel">
+                <h2>Bienvenue</h2>
+                <p>Cet outil vous aide à identifier le statut juridique d'un chemin ou d'une voie en France grâce à un
+                    questionnaire simple ou un tableau comparatif.</p>
+                <div class="action-buttons">
+                    <button id="start-wizard-btn" class="btn btn-primary">
+                        <span class="icon">✨</span> Commencer le Guide
+                    </button>
+                    <button id="view-comparison-btn" class="btn btn-secondary">
+                        <span class="icon">📊</span> Voir le Comparatif
+                    </button>
+                    <button id="view-map-btn" class="btn btn-secondary">
+                        <span class="icon">🗺️</span> Carte Interactive
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="wizard-view" class="view hidden">
+            <div class="card glass-panel">
+                <div class="wizard-header">
+                    <button id="wizard-back-btn" class="btn-icon" aria-label="Retour">←</button>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+                <div id="question-container" class="question-container">
+                    <!-- Questions will be injected here -->
+                </div>
+            </div>
+        </section>
+
+        <section id="result-view" class="view hidden">
+            <div class="card glass-panel result-card">
+                <div class="result-icon" id="result-icon"></div>
+                <h2 id="result-title">Résultat</h2>
+                <p id="result-description" class="result-description"></p>
+
+                <div class="result-details">
+                    <h3>Caractéristiques Clés</h3>
+                    <ul id="result-features"></ul>
+                </div>
+
+                <div class="legal-note">
+                    <small>Note : Ce résultat est donné à titre indicatif selon les définitions légales générales. Pour
+                        une certitude juridique, consultez le cadastre ou un notaire.</small>
+                </div>
+
+                <button id="restart-btn" class="btn btn-primary">Recommencer</button>
+            </div>
+        </section>
+
+        <section id="comparison-view" class="view hidden">
+            <div class="card glass-panel full-width">
+                <div class="header-row">
+                    <button id="comparison-back-btn" class="btn-icon" aria-label="Retour">←</button>
+                    <h2>Tableau Comparatif</h2>
+                </div>
+                <div class="table-responsive">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Critère</th>
+                                <th>Voie Communale</th>
+                                <th>Chemin Rural</th>
+                                <th>Chemin d'Exploitation</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Table content will be injected or static -->
+                            <tr>
+                                <td><strong>Propriété</strong></td>
+                                <td>Commune (Domaine Public)</td>
+                                <td>Commune (Domaine Privé)</td>
+                                <td>Privée (Riverains)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Usage</strong></td>
+                                <td>Public (Circulation générale)</td>
+                                <td>Public (Par nature ou usage)</td>
+                                <td>Privé (Exploitation/Riverains)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Entretien</strong></td>
+                                <td>Obligatoire pour la commune</td>
+                                <td>Non obligatoire (sauf si travaux acceptés)</td>
+                                <td>Propriétaires riverains</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Aliénation</strong></td>
+                                <td>Inaliénable (sauf déclassement)</td>
+                                <td>Aliénable (après enquête publique)</td>
+                                <td>Aliénable (consentement des propriétaires)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Prescription</strong></td>
+                                <td>Imprescriptible</td>
+                                <td>Prescriptible (si non utilisé par le public)</td>
+                                <td>Prescriptible</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="map-view" class="view hidden">
+            <div class="card glass-panel full-width map-card">
+                <div class="header-row">
+                    <button id="map-back-btn" class="btn-icon" aria-label="Retour">←</button>
+                    <h2>Carte Interactive</h2>
+                </div>
+
+                <div class="map-wrapper">
+                    <div id="map-container"></div>
+
+                    <!-- Floating Controls -->
+                    <div class="map-overlay-top">
+                        <div class="search-bar-container">
+                            <input type="text" id="map-search-input" placeholder="Rechercher une commune..."
+                                class="search-input">
+                            <button id="map-search-btn" class="btn btn-primary btn-icon-only">
+                                <span class="icon">🔎</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="map-overlay-bottom">
+                        <button id="analyze-btn" class="btn btn-primary btn-sm glass-btn">
+                            <span class="icon">🔍</span> Analyser la zone
+                        </button>
+                        <div class="legend glass-panel-sm">
+                            <div class="legend-item"><span class="dot dot-blue"></span> Voie Communale</div>
+                            <div class="legend-item"><span class="dot dot-brown"></span> Chemin Rural</div>
+                            <div class="legend-item"><span class="dot dot-red"></span> Ch. Exploitation</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="map-note"><small>Note : Classification basée sur les caractéristiques physiques
+                        (OpenStreetMap). Ne remplace pas le cadastre.</small></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Leaflet CSS & JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <script src="map.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
